@@ -1,0 +1,1062 @@
+///函数库 
+#include <limits.h>//各种变量类型的各种属性(比如最大值
+#include<ctype.h>//测试和映射字符
+#include <string.h>//字符 
+#include<stdio.h>//基础 
+#include <stdlib.h>//系统函数/rand/system等等 
+#include <time.h>//日期和时间头文件
+#include <conio.h>//通过按键盘产生的对应操作
+#include<math.h>//数学 
+#include<windows.h>
+#include<pthread.h>//线程
+#include <stdbool.h>//进行的布尔运算
+#include <assert.h>//控制消息是输出到控制台还是文本文件，甚至是通过网络发出
+#include <malloc.h> //线性链表 
+#include <commctrl.h>
+
+///模板 
+int main()
+{
+	return 0;
+}
+
+void main()
+{
+
+}
+
+///可打的特殊符号
+
+□
+▓
+▽
+☆
+◎
+ 
+///赋值
+/坐标 
+#include <stdio.h>
+#include <windows.h>
+int main()
+{
+	POINT a;
+	a.y=0;
+	a.x=0;
+	printf("playerlocal:%d,%d\n",a.x,a.y);
+    return 0;
+}
+/大小获取
+int a; 
+printf("大小:%dB",sizeof (a));
+/获取位数
+x=99999; 
+i = x/1%10;//个位	
+j = x/10%10;//十位		
+z = x/100%10; //百位
+y = x/1000%10; //千位
+m = x/10000%10; //万位
+/数字对换 
+int a,b,c,d;
+  		a=b;
+  		b=c;
+  		c=d;
+  		d=a;
+/随机数 
+int i;
+srand((int)time(NULL));//整数随机数
+srand((unsigned)time(NULL));//正数随机数 
+srand((float)time(NULL));//浮点值随机数
+i = rand() % 100 + 0;     0-100
+z=rand() % 15 + 160;//右边是初始值，左边是初始值+15 (160-175)
+
+/整数转浮点数
+floor(); 
+
+#define b 10 
+/浮点数 
+float a,b,c;
+a=1,b=1,c=1;
+scanf("%f%f%f",&a,&b,&c);
+printf("\nis%0.2f%0.2f%0.2f\n",a,b,c);
+
+若规定整数p位，小数部分q位 用%p.qf 输出
+
+若规定整数+小数一共是n位有效 用%.ng 输出
+/整数 
+int a1,b1,c1;
+a1=1,b1=1,c1=1;
+scanf("%d%d%d",&a1,&b1,&c1);
+printf("\nis%d%d%d\n",a1,b1,c1);
+printf("%d\n",a1+b1+c1);
+printf("%d\n",a1-b1-c1);
+printf("%d\n",a1*b1*c1);
+printf("%d\n",a1/b1/c1);
+printf("%d\n",a1%b1%c1);
+printf("%d\n",(a1+b1)*c1);
+printf("%d\n",(int)(a1+b1)*c1);
+/双精浮点数
+double a2,b2,c2;
+/字节
+char a3,b3,c3,d4;
+a3='q',b3='w',c3='e';
+scanf("%c%c%c",&a3,&b3,&c3);
+printf("\nis%c%c%c\n",a3,b3,c3);
+scanf("%s",&d4);
+printf("\nis%s\n",d4);
+/长字节
+int main()
+{
+long long int a=111112121212121212;
+printf("%d\n",a);
+printf("%lld",a);
+    return 0;
+}
+/输出字符串 
+char a1[5]="cheer";
+int i;
+for(i=0;i<5;i++)
+{
+printf("%c",a1[i]);
+}
+
+void main()
+{
+	char a[100];
+	gets(a);
+	puts(a); 
+};
+
+char name[100];
+int i=0;
+gets(name);
+while(name[i]!='\0')
+{
+i++;
+printf("%c",name[i-1]);
+}
+
+char name[100];
+int i=0;
+gets(name);
+printf("%s",name);
+system("pause");
+return;
+
+/字符串(string 函数) 
+
+长度 
+char a[10]="ass";
+printf(%d,strlen(a));
+
+复制
+#include<stdio.h>
+#include <string.h>
+int main(){
+char b[10],c[10]="ass";
+strcpy(b,c);
+int i=0;
+while(b[i]!='\0')
+{
+i++;
+printf("%c",b[i-1]);
+}
+strcpy(b,"english");
+printf("\n");
+i=0;
+while(b[i]!='\0')
+{
+i++;
+printf("%c",b[i-1]);
+}
+}
+
+使两个字符串首尾相连
+int main(){
+ char d[10]="ass";
+ char d1[10]="hold";
+ strcat(d,d1);
+int i=0;
+while(d[i]!='\0')
+{
+i++;
+printf("%c",d[i-1]);
+}
+}
+
+比较对应两个字符
+strcmp(字符串1,,字符串2);\\{如果strcmp(字符串1,,字符串2)==0,两字符串相等} 
+/大小写转换
+char ch;
+printf("please tip you word:");
+ch=getchar();
+ch=ch-32;
+putchar(ch);
+
+printf("%c",char(int(ch)-32));
+
+/ascll转换
+char ch;
+printf("please tip you word:");
+ch=getchar();
+printf("it is:%d\n",ch);
+
+putchar(ch); 
+//列举
+#include <stdio.h>
+ 
+enum DAY
+{
+      MON=1, TUE, WED, THU, FRI, SAT, SUN
+};
+ 
+int main()
+{
+    enum DAY day;
+    day = WED;
+    printf("%d",day);
+    return 0;
+} 
+//结构体
+/设 
+struct imax
+{
+	char name[15];
+	int age,xh;
+};
+struct imax beer={"chenguang",250,2};
+struct imax i={"chenguang",20,2};
+printf("name:%s\nlage:%d\nprice:%d\n",beer.name,beer.age,beer.xh);
+printf("name:%s\nlage:%d\nprice:%d\n",i.name,i.age,i.xh);
+
+/获取 
+struct imax
+{
+	char name[15];
+	int age,xh;
+} sut[100];
+int main(){
+	int i=0,i2=0;
+	scanf("%d",&i);
+	for(i2=0;i2<i;i++){
+	scanf("%s %d %d",&sut[i2].name,&sut[i2].age,&sut[i2].xh);
+	printf("name:%s\nlage:%d\nprice:%d\n",sut[i2].name,sut[i2].age,sut[i2].xh);		
+	}
+}
+
+/获取
+struct imax
+{
+	char name[15];
+	int age,xh;
+} sut[100];
+int print(struct imax st[],int i2);
+int print(struct imax st[],int i2){
+	printf("name:%s\nlage:%d\nprice:%d\n",st[i2].name,st[i2].age,st[i2].xh);		
+}
+int main(){
+	int i=0,i2=0;
+	scanf("%d",&i);
+	for(i2=0;i2<i;i++){
+	scanf("%s %d %d",&sut[i2].name,&sut[i2].age,&sut[i2].xh);
+	print(sut,i2);	
+	}
+}
+/结构体和函数
+#include<stdio.h>
+#include<stdlib.h>
+//结构体函数是面向对象思想 
+/*structure declare*/
+struct str_func{
+    int a;
+    int b;
+    int (*add)(int a, int b);
+    int (*sub)(int a, int b);
+    int (*compare)(int a, int b);
+};
+ 
+int add(int a, int b){
+    return a+b;
+}
+ 
+int sub(int a, int b){
+    return a - b;
+}
+ 
+int compare(int a, int b){
+    if (a>b)
+        return a;
+    else 
+        return b;
+}
+ 
+int f1(int a, int b){
+    return a+b;
+}
+ 
+int f2(int a, int b){
+    return a-b;
+}
+ 
+int f3(int a, int b){
+        return a*b;
+}
+/*create a structure and init*/
+struct str_func test = {
+    .a = 5,
+    .b = 7,
+    .add = add,              //function pointer point to function
+    .sub = sub,
+    .compare = compare,
+};
+ 
+struct str_func test1 = {
+    .a = 5,
+    .b = 7,
+    .add = f1,              //function pointer point to function
+    .sub = f2,
+    .compare = f3,
+};
+int main(){
+    if (test.compare)
+        printf("a b max = %d\n",(test.compare(test.a,test.b)));
+    if (test.add)
+        printf("a add b = %d\n",(test.add(test.a,test.b)));
+    if (test.sub)
+        printf("a sub b = %d\n",(test.sub(test.a,test.b)));
+    
+     printf("%d\n%d\n%d\n",(test1.add(test1.a,test1.b)),(test1.sub(test1.a,test1.b)),(test1.compare(test1.a,test1.b)));
+    return 0;
+} 
+//指针 
+#include <cstdio>  
+int main(int argc,char** argv)
+{
+    int i = 4;         
+    int* p = &i;              
+  
+    printf("%d \n", i);      //打印结果: 4
+    printf("%p \n", &i);     //打印结果: 0x004ffed0
+    printf("%d \n", &i);     //打印结果: 错误&i是地址 
+    printf("%d \n", sizeof(i));  //打印结果: 4
+    printf("%p \n", p);      //打印结果: p指向的地址 
+    printf("%d \n", p);      //打印结果: 错误p的值是地址  
+    printf("%p \n", &p);     //打印结果: 指针p的地址 
+    printf("%d \n", sizeof(p));  //打印结果: 4
+   printf("%d\n",*p);//打印结果: p指向变量的值 
+printf("%p\n",*p);
+    // 指针变量p指向的对象是变量i
+ 
+    // 1.指向的对象变量i的地址是&i(0x004ffed0)
+    // 2.指向的对象变量i的类型是int
+    // 3.指向的对象变量i的内容是0x12345678
+    // 4.指针变量p本身的地址是&p(0x004ffecc)
+    // 5.指针变量p本身的类型是int*
+    // 6.指针变量p本身的内容是&i(0x004ffed0)
+   
+    return 0;
+}
+
+/数组指针
+#include<stdio.h>
+int main()
+{
+int i[5]={0,3,6,9,10}, *a=i,i2,i6;
+int i3[5]={1,3,6,9,10},i4[5]={2,3,6,9,10},i5[5]={3,3,6,9,10};
+int *b[3]={&i3,&i4,&i5};
+for(i2=0;i2<5;i2++){
+	printf("%d %p\n",*a++,&a[i2]);
+}
+printf("\n");
+printf("%p",&a);
+printf("\n");
+for(i2=0;i2<5;i2++){
+	printf("%d ",*(i+i2));
+}
+printf("\n");
+for(i2=0;i2<5;i2++){
+	printf("%d ",a[i2]);
+}
+printf("\n");
+for(i2=0;i2<5;i2++){
+	printf("%d ",i[i2]);
+}
+printf("\n");
+printf("\n");
+for(i2=0;i2<3;i2++){
+	printf("%d:%p\n",*b[i2],&b[i2]);
+	
+	for(i6=0;i6<5;i6++){
+	printf("%d:%p %d:%p ",*b[i2],&b[i2],*(b[i2]+i6),&*(b[i2]+i6));
+}
+printf("\n");
+printf("\n");
+}
+	return 0;
+}
+/指针数组(平行世界 
+#include <stdio.h>
+int main(){
+	int i=0,a[10]={0,1,2,3,4,5,6,7,8,9};
+	int (*p)[10]=&a;
+	for(i=0;i<10;i++){
+		printf("%d\t%p\t%p\n",(*p)[i],&(*p)[i],p/*指针指向a数组头位置*/);
+	}
+} 
+/指针传参函数 
+#include <stdio.h>
+int arr[3][5]={{1,2,3,4,5},{2,3,4,5,6},{3,4,5,6,7}};
+void print1(int arr[3][5], int x, int y )
+{
+	int j=0;
+	int i=0;
+		for(i=0; i<x; i++)
+		{
+			for(j=0; j<y; j++)
+			{
+	            //printf("%d ",arr[i][j]);
+				//printf("%d ",*(arr[i]+j));
+				//printf("%d ",(*(arr+i))[j]);
+				printf("%d ",*(*(arr+i)+j));
+			}
+			printf("\n");
+		}
+}
+void print2(int  (*p)[5], int x, int y )
+{
+	int j=0;
+	int i=0;
+		for(i=0; i<x; i++)
+		{
+			for(j=0; j<y; j++)
+			{
+				//printf("%d ",p[i][j]);
+				//printf("%d ",*(p[i]+j));
+				//printf("%d ",(*(p+i))[j] );
+				printf("%d ",*(*(p+i)+j));
+			}
+			printf("\n");
+		}
+}
+int main()
+{
+	print1(arr, 3 , 5);
+	printf("\n");
+	print2(arr, 3 , 5);
+	return 0;
+} 
+/指针运算
+#include <stdio.h>
+int main(){
+	int i=0,a[10]={0,1,2,3,4,5,6,7,8,9};
+	int *p;
+	printf("%p\n",&a[9]);
+	printf("%p\n",&a[0]);
+	printf("%p\n",&p);//指针本身变量位置 
+	printf("\n");
+	p=&a[0];//指针指向变量位置 
+	printf("%p\n",p);
+	p=&a[1];//指针指向变量位置 
+	printf("%p\n",p);
+	printf("\n");
+	for(p=&a[0];p<&a[10];p++){
+		printf("%p\n",p);//指针指向变量位置 
+		*p=1;
+	}
+	printf("\n");
+	for(i=0;i<10;i++){
+		printf("%d\t",a[i]);
+		printf("%p\n",&a[i]);//变量位置 
+	}
+}  
+//结构体与指针
+# include <stdio.h>
+struct STU
+{
+    char name[20];
+    int age;
+    char sex;
+    char num[20];
+};
+int main(void)
+{
+    struct STU stu[3] = {{"小红", 22, 'F', "Z1207031"}, {"小明", 21, 'M', "Z1207035"}, {"小七", 23, 'F', "Z1207022"}};
+    struct STU *p = stu;
+    for (; p<stu+3; ++p)
+    {
+        printf("name:%s; age:%d; sex:%c; num:%s\n", p->name, p->age, p->sex, p->num);
+    }
+    return 0;
+}
+
+
+#include <stdio.h>  
+struct imax
+{
+	char name[15];
+	int age,xh;
+} sut[100];
+int print(struct imax st[],int i2,struct imax *p);
+int print(struct imax st[],int i2,struct imax *p){
+	printf(" name:%s\n lage:%d\n price:%d\n local:%08x\n size:%dB\n",p->name,p->age,st[i2].xh,&p,sizeof sut);//两种都可以 
+}
+int main(){
+	struct imax *p;
+	p=&sut;
+	int i=0,i2=0;
+	scanf("%d",&i);
+	for(i2=0;i2<i;i++){
+	scanf("%s %d %d",&p->name,&p->age,&sut[i2].xh);//两种都可以 
+	print(sut,i2,p);
+	}
+}
+ 
+//线性链表 
+struct a1
+{
+      int a,x,y;         
+      struct a1 *z1;//定义指针域  （尾 
+};
+struct a1 *z;//自定义指针 （头 
+int main()
+{
+struct  a1 *q;
+struct  a1 *q1;
+q=(struct a1 *)malloc(sizeof(struct a1)); 
+q1=(struct a1 *)malloc(sizeof(struct a1));
+z=q;
+q->a=1,q->x=1,q->y=1;
+q1->a=1,q1->x=1,q1->y=1;
+z->z1=NULL;
+q=z;
+q1=z;
+printf("%d %d %d",q->a,q->y,q->x);
+printf(" %d %d %d",q1->a,q1->y,q1->x);
+}
+
+//自定义变量 
+int main()
+{
+	typedef struct IDS
+		{
+		int hp;
+		int atk;
+		int def;
+		char name[1000];
+		} create; 
+	COORD a;
+	create player;
+	player.hp=100;
+	player.atk=10;
+	player.def=10;
+	player.name[1000];
+	scanf("%s",player.name);
+	printf("HP:%d\n",player.hp);
+	printf("attark:%d\n",player.atk);
+	printf("defands:%d\n",player.def);
+	printf("name:%s\n",player.name);
+    return 0;
+}
+//坐标(需要window.h) 
+ 
+///逻辑用语
+//if逻辑  
+int a;
+scanf("%d",&a);
+if(a==1)
+{
+ printf("1");
+}
+else if(a==2)
+{
+ printf("2");
+}
+else
+{
+ printf("3");
+}
+ 
+if(a>1)
+{
+ printf("1");
+}
+else if(a<1)
+{
+ printf("2");
+}
+else
+{
+ printf("3");
+}
+
+//逻辑大全 
+
+
+
+
+
+
+
+//switch逻辑 
+char a;
+scanf("%c",&a);
+switch(a)
+{
+case'a':
+{
+ printf("1");
+ break;
+}
+case'b':
+{
+ printf("2");
+ break;
+}
+case'c':
+{
+ printf("3");
+ break;
+}
+default:
+{
+ printf("4");
+}
+}
+
+int a;
+scanf("%d",&a);
+switch(a)
+{
+case 1:
+ printf("1");
+ break;
+case 2:
+ printf("2");
+ break;
+case 3:
+ printf("3");
+ break;
+default:
+ printf("4");
+}
+
+//switch范围逻辑
+
+
+int a;
+scanf("%d",&a);
+a=a/10 
+switch(a)
+{
+case 1:
+ printf("1");
+ break;
+case 2:
+ printf("2");
+ break;
+case 3:
+ printf("3");
+ break;
+default:
+ printf("4");
+}
+///循环语句
+//while循环 
+int i;
+i=0;
+while(i++,i<=10)
+{
+printf("2\n");
+} 
+
+int i;
+i=0;
+while(i++,i<=10)
+{
+printf("2\n");
+break;
+}
+
+int i;
+i=0;
+while(i++,i<=10)
+{
+printf("2\n");
+continue;
+}
+
+//do while循环
+
+int i;
+i=0;
+do
+{
+printf("2\n");
+continue;
+}
+while(i++,i<=10);
+
+//for循环
+
+int i;
+for(i=0;i<=10;i++)
+{
+printf("2\n");
+}
+
+///数组,注意调用数组的时候因为数组是从零开始所以数组的第n个数其实是用n+1引用 
+//一维 
+int i,iz[10]={10,20,30,40,50,60,70,80,90,100};
+printf("%d\n",iz[2-1]); 
+
+#define b 10
+int main()
+{
+int i,iz[10];
+for(i=0;i<b;i++) 
+{
+ scanf("%d",&iz[i]);
+}
+for(i=0;i<b-1;i++) 
+{
+ printf("%d\n",iz[i]);
+}
+}
+
+/冒泡算法 
+int i,iz[10],i2,imax,itimes;
+itimes=10;
+for(i=0;i<itimes;i++) 
+{
+ scanf("%d",&iz[i]);
+}
+for(i2=1;i2<itimes-1;i2++)
+{ 
+  for(i=itimes-1;i>=i2;i--)
+  {
+  	if(iz[i]<iz[i-1])
+  	{
+  		imax=iz[i];
+  		iz[i]=iz[i-1];
+  		iz[i-1]=imax;
+  	}
+  }
+}
+for(i=0;i<=itimes-1;i++)
+{
+printf("%d\n",iz[i]);
+}
+
+
+//二维 
+int a=1,b=2,iz[2][5]={{1,2,3,4,5},{1,2,3,4,5}};
+printf("%d\n",iz[a][b]);
+
+///函数调用
+void main() 
+{
+a1();
+}
+void a1();
+void a1()
+{
+	int i;
+	for(i=0;i<10;i++)
+	{
+		printf("8");
+	}
+}
+
+/数值调用 
+int a(int a,char b);
+int a(int a,char b){
+	printf("%d %c\n",a,b);
+	return a,b;
+}
+int main()
+{
+	int a1,c1[2];
+	char b;
+	a(1,'d');
+	a1=a(2,'c');
+	printf("%c",a1);
+	printf("%d %c %D",a1,a1,a(2,'c'));
+	return 0;
+}
+
+/数组函数
+int a1(char a);
+int a1(char a){
+	int b;
+	if(a<='z'&&a>='a'){   //终止条件 
+	return 1;  //开始数值 
+	}
+	else
+	{
+	return 0;	
+	}
+}
+int main()
+{
+	char name[100];int i,isum;
+	gets(name);
+	for(i=0;name[i]='\0';i++)
+	{
+		isum+=a1(name[i]);
+	}
+	printf("有%d个小写字母",isum);
+	return 0;
+}
+
+/递归函数 
+int a1(int a);
+int a1(int a){
+	int b;
+	if(a==2){   //终止条件 
+		b=10;  //开始数值 
+	}
+	else
+	{
+	b=a1(a-1)+2;	
+	}
+	return b;
+}
+int main()
+{
+	int a2;
+	printf("%d",a1(5));
+	return 0;
+}
+
+
+///文件读取
+//写入 
+int main()
+{
+	FILE *i;
+	int i2;
+	char name[100];
+	i=fopen("1.txt","w+");
+	gets(name);
+	i2=0;
+	while(name[i2]!='\0')
+	{
+		fputc(name[i2],i);
+		i2++;
+	}
+	fclose(i);
+
+}
+
+int main()
+{
+   FILE *fp = NULL;
+   fp = fopen("/tmp/test.txt", "w+");
+   fprintf(fp, "This is testing for fprintf...\n");
+   fputs("This is testing for fputs...\n", fp);
+   fclose(fp);
+} 
+//读取
+name[100]
+FILE *fp;
+fp=fopen("name.txt","r");
+named=fgetc(fp);
+while(named!=EOF){
+putchar(named);
+named=fgetc(fp);
+	}
+	fclose(fp); 
+
+///键盘判定
+srand((unsigned)time(NULL));  
+int key1,key2;
+while(1)
+{
+	if(key1=_getch())
+	{
+		key2=_getch();
+	} 
+	if(key2==72)
+	{
+		printf("1");
+		break;		
+	}
+	else if(key2==75)
+	{
+		printf("2");
+		break;		
+	}	
+	else if(key2==77)
+	{
+		printf("3");
+		break;		
+	}	
+	else if(key2==80)
+	{
+		printf("4");
+		break;		
+	}
+	else 
+	{
+		printf("unkown");
+		break;		
+	}
+}
+
+srand((unsigned)time(NULL)); 
+int key1,key2;
+while(1)
+{
+	if(kbhit())
+	{
+	key1 = getch();
+	if(key1==72)
+	{
+		printf("1");
+				
+	}
+	else if(key1==75)
+	{
+		printf("2");
+				
+	}	
+	else if(key1==77)
+	{
+		printf("3");
+				
+	}	
+	else if(key1==80)
+	{
+		printf("4");
+				
+	}
+}
+}
+
+\\\延时函数案例 
+#include <stdio.h>
+void da1();
+void da1(){
+Sleep('100');
+}
+
+void main()
+{
+	char name[100];
+	int i=0;
+	gets(name);
+	while(name[i]!='\0')
+	{
+	i++;
+	printf("%c",name[i-1]);
+	da1();
+	}
+
+}
+
+\\\多线程
+
+\\ 创建两个线程  
+void* myfunc(void* args){ //线程函数 
+	int i;
+	for(i=1;i<50;i++){
+		printf("%d\n",i);
+		Sleep(100); 
+	}
+	i=0;
+}
+
+int main(){
+ 
+	pthread_t th1;//声明线程
+	pthread_t th2;//声明线程
+	
+	pthread_create(&th1,NULL,myfunc,"th1");  //创建线程,pthread_create()中有4个参数1要创建的线程id（th1）； 2设置线程的属性(没有特殊需求时填NULL就可以了) ； 3线程要运行的函数的地址（myfunc）；4是要向运行的那个函数传参(myfunc()中的args)，args 也是void*类型。
+	pthread_create(&th2,NULL,myfunc,"th2");  //创建线程
+ 
+	pthread_join(th1,NULL);   //pthread_join()函数的功能是等待一个线程的结束，它是一个线程阻塞的函数，pthread_join有两个参数：指定要等待的线程id；接收线程函数的返回值,如果没有pthread_join，终端可能会没有打印，因为主函数执行结束，线程中的函数还没有执行完成
+	pthread_join(th2,NULL);	
+	}
+
+\\ 线程锁(th1运行后 进行了加锁，th2这时候想要运行，就必须等待th1解锁之后才行） 
+int s =0;
+ 
+pthread_mutex_t lock;   //定义一个锁
+ 
+void* myfunc(void* args){
+	pthread_mutex_lock(&lock); //上锁
+	int i =0;
+	for(i=0;i<10000;i++){
+	s++;	
+	}
+	pthread_mutex_unlock(&lock);//解锁
+	return NULL;
+}
+int main(){
+	pthread_t th1;
+	pthread_t th2;
+ 
+	pthread_mutex_init(&lock,NULL); //初始化lock这个锁	
+	
+	pthread_create(&th1,NULL,myfunc,NULL);
+	pthread_create(&th2,NULL,myfunc,NULL);
+ 
+	pthread_join(th1,NULL);
+	pthread_join(th2,NULL);
+ 
+	printf("s=%d\n",s);
+ 
+	return 0;
+}
+ 
+\\\system
+system("cls");
+system("pause");
+system("color 30");
+
+CONSOLE_CURSOR_INFO cursor_info = {1,0};//第二个值为0表示隐藏光标
+SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursor_info);
+
+system("mode con cols=30 lines=20");
+
+MessageBox(NULL,"显示文本","标题",MB_YESNO);
+system("title tom");//窗口名 
+system("start 地址");
+system("type 1.txt");//显示文本文件的内容
+system("start https://mp.weixin.qq.com/");
+
+int x=100,y=100;
+SetCursorPos(x,y);    //设置鼠标坐标，其中x最大值不超过屏幕宽度（单位像素，下同），y值不超过屏幕高度
+
+POINT mouse;   //用来储存鼠标的x y坐标,POINT是头文件windows.h里包含的一个结构体定义，用来表示坐标 
+GetCursorPos(&mouse);    //调用GetCursorPos函数获取坐标值
+printf("%d,%d\n",mouse.x,mouse.y);
+
+CreateDirectory("tom",NULL);  //创建一个文件夹
+DeleteFile("1.txt"); //删除文件
+CopyFile("1.txt","2.txt",FALSE);//复制文件到指定目录,其中第三个参数如果设为TRUE（非零），那么一旦目标文件已经存在，则函数调用会失败。否则目标文件会被覆盖掉 
+
+\\光标定位 
+HANDLE ConsoleHandle = GetStdHandle(STD_OUTPUT_HANDLE);//获取控制台缓冲区句柄
+COORD a;//定义光标位置
+a.X = 3; //第3行
+a.Y = 3; //第3列
+SetConsoleCursorPosition(ConsoleHandle, a);//设置光标位置
+printf("123");
+
+\\删字符 
+printf("\b");  //回退一格光标
+printf(" ");	//打印一个空格把要删除的字符覆盖了
+printf("\b");	//再回退一格光标来掩饰掉打印的空格
+
+
+\\局部颜色 
+//定义句柄类型的变量
+HANDLE hOut = NULL;
+//获取标准输出句柄  
+hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+SetConsoleTextAttribute(hOut, 3);//数字是颜色种类 
+printf("123");
+int x=10;
+SetConsoleTextAttribute(hOut, x);//数字是颜色种类 
+printf("123");
+CloseHandle(hOut);//停止调用颜色（可无 
